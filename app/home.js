@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import {
+  Image,
   View,
   Text,
   StyleSheet,
@@ -12,9 +13,9 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import SimpleLineIcons from "@expo/vector-icons/SimpleLineIcons";
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-const { width } = Dimensions.get("window");
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+const { width, height } = Dimensions.get("window");
 
 const POPULAR = [
   { id: 1, label: "Цэргийн\nалба", bg: "#D4E9F7", emoji: "📋" },
@@ -84,6 +85,12 @@ export default function HomeScreen() {
       {/* Header */}
       <Animated.View style={[styles.header, fadeSlide(headerAnim, -10)]}>
         <View style={styles.logoRow}>
+          <Image
+            source={require("../assets/E-Mongolia_Logo.png")}
+            style={{ width: 150, height: 45 }}
+          />
+
+          {/*
           <View style={styles.logoIconBox}>
             <Text style={styles.logoE}>e</Text>
           </View>
@@ -91,6 +98,7 @@ export default function HomeScreen() {
             <Text style={styles.logoText}>mongolia</Text>
             <Text style={styles.logoSub}>ЦАХИМ ҮНДЭСТЭН</Text>
           </View>
+          */}
         </View>
         <View style={styles.headerActions}>
           <TouchableOpacity style={styles.iconBtn}>
@@ -121,7 +129,9 @@ export default function HomeScreen() {
             activeOpacity={0.8}
             onPress={() => router.push("/search")}
           >
-            <Text style={styles.searchIcon}><FontAwesome name="microphone" size={24} color="#0160db" /></Text>
+            <Text style={styles.searchIcon}>
+              <FontAwesome name="microphone" size={24} color="#0160db" />
+            </Text>
             <Text style={styles.searchPlaceholder}>Үйлчилгээ хайх</Text>
           </TouchableOpacity>
         </Animated.View>
@@ -213,7 +223,13 @@ export default function HomeScreen() {
                 activeOpacity={0.85}
               >
                 <View style={styles.qrBtn}>
-                  <Text style={styles.qrBtnText}><MaterialCommunityIcons name="qrcode" size={30} color="#fff" /></Text>
+                  <Text style={styles.qrBtnText}>
+                    <MaterialCommunityIcons
+                      name="qrcode"
+                      size={30}
+                      color="#fff"
+                    />
+                  </Text>
                 </View>
               </TouchableOpacity>
             );
@@ -226,7 +242,11 @@ export default function HomeScreen() {
               onPress={() => item.route && router.push(item.route)}
               activeOpacity={0.7}
             >
-              <MaterialCommunityIcons name={item.icon} size={30} color="#0570fc" />
+              <MaterialCommunityIcons
+                name={item.icon}
+                size={30}
+                color="#0570fc"
+              />
               <Text
                 style={[styles.tabLabel, isActive && styles.tabLabelActive]}
               >
