@@ -326,8 +326,8 @@ const styles = StyleSheet.create({
   scrollContent: { paddingBottom: 12 },
   hero: {
     paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 20,
+    paddingTop: 60,
+    paddingBottom: 60,
     gap: 16,
     backgroundColor: "#E2ECFA",
   },
@@ -408,20 +408,20 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   card: {
-    width: 118,
-    height: 118,
+    width: 130,
+    height: 150,
     borderRadius: 18,
     padding: 14,
     justifyContent: "space-between",
   },
   cardLabel: {
-    fontSize: 13,
-    fontWeight: "700",
+    fontSize: 15,
+    fontWeight: "500",
     color: "#1A1A2E",
     lineHeight: 18,
   },
   cardEmoji: {
-    fontSize: 34,
+    fontSize: 48,
     alignSelf: "flex-end",
   },
   banner: {

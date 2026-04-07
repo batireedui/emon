@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,23 +8,24 @@ import {
   StatusBar,
   SafeAreaView,
   ScrollView,
-} from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+} from "react-native";
+import { useRouter, useLocalSearchParams } from "expo-router";
 
 const CHANNEL_ICONS = {
-  mobile: '📱',
-  desktop: '🖥️',
-  person: '👤',
+  mobile: "📱",
+  desktop: "🖥️",
+  person: "👤",
 };
 
 export default function ServiceDetailScreen() {
   const router = useRouter();
   const { title } = useLocalSearchParams();
-
+  const { id } = useLocalSearchParams();
   const pageAnim = useRef(new Animated.Value(0)).current;
   const btnAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    console.log("IDT:" + id);
     Animated.sequence([
       Animated.timing(pageAnim, {
         toValue: 1,
@@ -53,7 +54,7 @@ export default function ServiceDetailScreen() {
   });
 
   const serviceTitle =
-    title || 'Нийгмийн даатгал төлж байсан эсэх тодорхойлолт';
+    title || "Нийгмийн даатгал төлж байсан эсэх тодорхойлолт";
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -102,7 +103,7 @@ export default function ServiceDetailScreen() {
               Үйлчилгээ авах боломжтой сувгууд
             </Text>
             <View style={styles.channelIcons}>
-              {['mobile', 'desktop', 'person'].map((ch) => (
+              {["mobile", "desktop", "person"].map((ch) => (
                 <View key={ch} style={styles.channelIconBox}>
                   <Text style={styles.channelIcon}>{CHANNEL_ICONS[ch]}</Text>
                 </View>
@@ -113,7 +114,9 @@ export default function ServiceDetailScreen() {
           <View style={styles.solidDivider} />
 
           {/* Provider */}
-          <Text style={styles.sectionTitle}>Үйлчилгээ үзүүлэгч байгууллага</Text>
+          <Text style={styles.sectionTitle}>
+            Үйлчилгээ үзүүлэгч байгууллага
+          </Text>
 
           <View style={styles.providerCard}>
             <Text style={styles.providerName}>
@@ -159,7 +162,12 @@ export default function ServiceDetailScreen() {
         <TouchableOpacity
           style={styles.ctaBtn}
           activeOpacity={0.85}
-          onPress={() => router.push('/year-form')}
+          onPress={() =>
+            router.push({
+              pathname: "/year-form",
+              params: { id: id, title: title },
+            })
+          }
         >
           <Text style={styles.ctaBtnText}>Үйлчилгээ авах</Text>
         </TouchableOpacity>
@@ -171,7 +179,7 @@ export default function ServiceDetailScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
   },
 
   header: {
@@ -182,20 +190,20 @@ const styles = StyleSheet.create({
   backBtn: {
     width: 38,
     height: 38,
-    backgroundColor: '#F5F8FE',
+    backgroundColor: "#F5F8FE",
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#D6E4F7',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-start',
+    borderColor: "#D6E4F7",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "flex-start",
   },
 
   backIcon: {
     fontSize: 22,
-    color: '#1A1A2E',
+    color: "#1A1A2E",
     lineHeight: 26,
-    fontWeight: '300',
+    fontWeight: "300",
     marginLeft: -2,
   },
 
@@ -208,48 +216,48 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: 18,
-    fontWeight: '800',
-    color: '#1A1A2E',
+    fontWeight: "800",
+    color: "#1A1A2E",
     lineHeight: 26,
     marginBottom: 16,
   },
 
   dashedDivider: {
     height: 1,
-    borderStyle: 'dashed',
+    borderStyle: "dashed",
     borderWidth: 1,
-    borderColor: '#D6E4F7',
+    borderColor: "#D6E4F7",
     marginBottom: 16,
   },
 
   solidDivider: {
     height: 1,
-    backgroundColor: '#E2EAF8',
+    backgroundColor: "#E2EAF8",
     marginVertical: 16,
   },
 
   // Meta
   metaRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
 
   metaLabel: {
     fontSize: 12,
-    color: '#8A9BB5',
-    fontWeight: '500',
+    color: "#8A9BB5",
+    fontWeight: "500",
     marginBottom: 2,
   },
 
   metaValue: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#1B4FBB',
+    fontWeight: "700",
+    color: "#1B4FBB",
   },
 
   freeBadge: {
-    backgroundColor: '#F0F0F0',
+    backgroundColor: "#F0F0F0",
     borderRadius: 10,
     paddingHorizontal: 16,
     paddingVertical: 8,
@@ -257,36 +265,36 @@ const styles = StyleSheet.create({
 
   freeBadgeText: {
     fontSize: 13,
-    fontWeight: '600',
-    color: '#4A5568',
+    fontWeight: "600",
+    color: "#4A5568",
   },
 
   // Channels
   channelsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
 
   channelsLabel: {
     fontSize: 13,
-    color: '#4A5568',
+    color: "#4A5568",
     flex: 1,
     marginRight: 12,
   },
 
   channelIcons: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 4,
   },
 
   channelIconBox: {
     width: 30,
     height: 30,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: "#E8F5E9",
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   channelIcon: { fontSize: 15 },
@@ -294,41 +302,41 @@ const styles = StyleSheet.create({
   // Provider
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#1A1A2E',
+    fontWeight: "700",
+    color: "#1A1A2E",
     marginBottom: 12,
   },
 
   providerCard: {
-    backgroundColor: '#F5F8FE',
+    backgroundColor: "#F5F8FE",
     borderRadius: 16,
     padding: 16,
     gap: 12,
     borderWidth: 1,
-    borderColor: '#E2EAF8',
+    borderColor: "#E2EAF8",
   },
 
   providerName: {
     fontSize: 15,
-    fontWeight: '700',
-    color: '#1B4FBB',
+    fontWeight: "700",
+    color: "#1B4FBB",
   },
 
   providerRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     gap: 10,
   },
 
   providerIconBox: {
     width: 30,
     height: 30,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     borderWidth: 1,
-    borderColor: '#E2EAF8',
+    borderColor: "#E2EAF8",
   },
 
   providerIcon: { fontSize: 15 },
@@ -336,7 +344,7 @@ const styles = StyleSheet.create({
   providerText: {
     flex: 1,
     fontSize: 14,
-    color: '#1A1A2E',
+    color: "#1A1A2E",
     lineHeight: 20,
     paddingTop: 4,
   },
@@ -346,19 +354,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 28,
     paddingTop: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: '#E2EAF8',
+    borderTopColor: "#E2EAF8",
   },
 
   ctaBtn: {
-    width: '100%',
+    width: "100%",
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#1B4FBB',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#1B4FBB',
+    backgroundColor: "#1B4FBB",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#1B4FBB",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.3,
     shadowRadius: 12,
@@ -366,8 +374,8 @@ const styles = StyleSheet.create({
   },
 
   ctaBtnText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });

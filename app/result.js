@@ -1,17 +1,27 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { WebView } from 'react-native-webview';
-import { useRouter } from 'expo-router';
-
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { WebView } from "react-native-webview";
+import { useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useState, useEffect } from "react";
 export default function ResultScreen() {
   const router = useRouter();
+  const { id } = useLocalSearchParams();
 
-  // 🔹 PDF URL (local биш, online байвал илүү амар)
-  const pdfUrl = 'https://uvcollege.edu.mn/files/4z7Lhn_emongolia.pdf';
+  const [pdfUrl, setpdfUrl] = useState("");
+
+  useEffect(() => {
+    if (id == 10) {
+      setpdfUrl("https://www.ssa.gov/OP_Home/ssact/title02/0205.htm");
+    } else if (id == 4) {
+      setpdfUrl("https://www.ssa.gov/OP_Home/ssact/title02/0205.htm");
+    }
+  }, []);
+
+  console.log("ID:" + id);
 
   return (
     <View style={styles.container}>
-      
       {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
@@ -25,13 +35,13 @@ export default function ResultScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* PDF VIEW (WebView) */}
-      <View style={styles.webviewContainer}>
-        <WebView
-          source={{ uri: pdfUrl }}
-          style={{ flex: 1 }}
-        />
-      </View>
+      {pdfUrl == "" ? (
+        <View style={styles.webviewContainer}></View>
+      ) : (
+        <View style={styles.webviewContainer}>
+          <WebView source={{ uri: pdfUrl }} style={{ flex: 1 }} />
+        </View>
+      )}
 
       {/* BUTTONS */}
       <View style={styles.footer}>
@@ -49,55 +59,55 @@ export default function ResultScreen() {
   );
 }
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f2f4f7' },
+  container: { flex: 1, backgroundColor: "#f2f4f7" },
 
   header: {
     height: 80,
     paddingTop: 40,
-    backgroundColor: '#dbeafe',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    backgroundColor: "#dbeafe",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 16,
   },
 
-  title: { fontSize: 18, fontWeight: '600' },
+  title: { fontSize: 18, fontWeight: "600" },
 
   webviewContainer: {
     flex: 1,
     margin: 10,
     borderRadius: 12,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
 
   footer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     padding: 16,
     gap: 10,
   },
 
   sendBtn: {
     flex: 1,
-    flexDirection: 'row',
-    backgroundColor: '#e5edff',
+    flexDirection: "row",
+    backgroundColor: "#e5edff",
     padding: 14,
     borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     gap: 6,
   },
 
   downloadBtn: {
     flex: 1,
-    flexDirection: 'row',
-    backgroundColor: '#2563eb',
+    flexDirection: "row",
+    backgroundColor: "#2563eb",
     padding: 14,
     borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     gap: 6,
   },
 
-  sendText: { color: '#1d4ed8', fontWeight: '600' },
-  downloadText: { color: '#fff', fontWeight: '600' },
+  sendText: { color: "#1d4ed8", fontWeight: "600" },
+  downloadText: { color: "#fff", fontWeight: "600" },
 });

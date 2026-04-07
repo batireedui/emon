@@ -19,6 +19,12 @@ const RESULTS = [
     channels: ['mobile', 'desktop', 'person'],
   },
   {
+    id: '10',
+    title: 'Төрийн албанд ажиллаж буй албан хаагчийн тодорхойлолт',
+    free: true,
+    channels: ['mobile', 'desktop', 'person'],
+  },
+  {
     id: '2',
     title: 'Нийгмийн даатгалын шимтгэл төлөлтийн лавлагаа (гадаад хэлээр)',
     free: true,

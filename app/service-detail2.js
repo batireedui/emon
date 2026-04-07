@@ -20,7 +20,7 @@ const CHANNEL_ICONS = {
 export default function ServiceDetail2Screen() {
   const router = useRouter();
   const { title } = useLocalSearchParams();
-
+  const { id } = useLocalSearchParams();
   const pageAnim = useRef(new Animated.Value(0)).current;
   const btnAnim = useRef(new Animated.Value(0)).current;
   const aboutAnim = useRef(new Animated.Value(0)).current;
